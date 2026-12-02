@@ -22,6 +22,10 @@ import os
 import sys
 
 
+from notes_channels import split_notes
+from pace_narration import DEFAULT_CPM, narration_pauses
+
+
 def load_notes(deck_path):
     from pptx import Presentation
     prs = Presentation(deck_path)
@@ -30,7 +34,8 @@ def load_notes(deck_path):
         t = ""
         if s.has_notes_slide:
             t = s.notes_slide.notes_text_frame.text
-        out.append({"page": i, "text": t})
+        spoken, cues = split_notes(t, i)
+        out.append({"page": i, "text": spoken, "cues": cues})
     return out
 
 
@@ -38,7 +43,7 @@ def load_tables(paths):
     entries, per_table = [], {}
     for p in paths:
         tab = json.load(open(p, encoding="utf-8"))
-        items = tab.get("entries", tab if isinstance(tab, list) else [])
+        items = tab if isinstance(tab, list) else tab["entries"]
         per_table[os.path.basename(p)] = len(items)
         for e in items:
             e = dict(e)
@@ -108,7 +113,7 @@ def abbr_watch(notes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--deck", required=True)
-    ap.add_argument("--table", required=True, action="append",
+    ap.add_argument("--table", default=[], action="append",
                     help="可重复；多张表合并，长串优先")
     ap.add_argument("--out-speech", default="speech.json")
     ap.add_argument("--out-report", default="report.json")
@@ -117,6 +122,17 @@ def main():
 
     entries, per_table = load_tables(a.table)
     notes = load_notes(a.deck)
+    cues = {n["page"]: n.pop("cues") for n in notes}
+    # Count the authored spoken form, before engine-specific homophones or respellings.
+    pacing = []
+    for note in notes:
+        page = note["page"]
+        chars = sum(char.isalnum() for char in note["text"])
+        seconds = chars * 60 / DEFAULT_CPM
+        anchors = narration_pauses(note["text"], cues[page])
+        pauses = sum(anchor["seconds"] for anchor in anchors)
+        pacing.append(dict(page=page, spoken_chars=chars, target_speech_seconds=round(seconds, 3),
+                           pause_seconds=pauses, pauses=anchors, target_audio_seconds=round(seconds + pauses, 3)))
     applied, missed, skipped = apply(entries, notes)
     watch = [w for w in a.watch.split(",") if w]
     leftover = leftover_watch(watch, notes)
@@ -124,6 +140,8 @@ def main():
 
     report = {
         "deck": os.path.basename(a.deck),
+        "production_cues": cues,
+        "narration_pacing": {"target_cpm": DEFAULT_CPM, "pages": pacing},
         "tables": per_table,
         "checked": len(entries),
         "applied": len(applied),

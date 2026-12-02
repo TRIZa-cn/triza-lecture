@@ -37,10 +37,34 @@ git commit -m "feat: 新增第 N 次课演播版"
 git push
 ```
 
-## 关于 plugins/triza-lecture
+## 版本与安装
 
-目前是**方法骨架**，不是可安装插件：没有安装清单、没有入口脚本、没有版本号。
-等这条流水线在真实讲义上跑顺，再定它长成什么样。
+当前版本见 `VERSION`（`plugin.json` 同步记录）。这不是「方法骨架」，是**可安装的技能插件包**。
+
+三通道一键安装（任选其一，都不需要反复实验）：
+
+```bash
+# macOS / Linux / WSL / Git Bash
+bash install.sh
+# 或指定目标目录
+bash install.sh /path/to/agent/skills
+```
+
+```bat
+REM Windows cmd / 双击运行（不依赖 PowerShell）
+install.cmd
+REM 或指定目标目录
+install.cmd D:\path\to\agent\skills
+```
+
+```powershell
+# PowerShell（可选）
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+默认装到 `当前目录/.dsh/skills`，也可用环境变量 `TRIZA_SKILLS_DIR` 指定。
+安装后可用五个技能，包括 `lecture-film-review`、`lecture-humanizer`、`lecture-notes-directives`、`pptx-shape-diagrams` 和 `hyperframes`。
+`plugins/triza-lecture/` 提供讲稿同步 `sync_notes.py`、配音节奏调整 `pace_narration.py` 和成片离线识音 `review_audio.py` 等脚本。
 
 ## 一个提醒
 
@@ -51,3 +75,13 @@ git push
 ## 许可
 
 MIT，见 `LICENSE`。技能与插件骨架同样 MIT；`playablePPT/` 下的课件内容版权归作者。
+
+### Codex 项目与配音入口（0.2.2）
+
+在要做课的工作目录运行解压目录中的 `install.cmd --codex`（Linux、macOS 可运行 `sh /路径/install.sh --codex`）。五个技能进入当前项目的 .agents/skills，命令脚本、VERSION 和 plugin.json 进入 .agents/plugins/triza-lecture。默认 .dsh 和显式 skills 路径继续可用。Windows 的 CMD 版只使用系统命令。自动发现取决于宿主的技能目录刷新；当前聊天可直接读取相应的 SKILL.md 并运行安装后的脚本。
+
+安装技能不需要 Python。使用 Python 命令时准备 Python 3.9+、python-pptx、lxml 和 Pillow。演播先用 apply_polyphone.py 区分台词和演出指令，再将台词交给可用的语音引擎。插件不自带声音模型。
+
+### 成片离线识音
+
+使用包含 sherpa-onnx、numpy 和 FFmpeg（或 imageio-ffmpeg）的 Python，运行 `plugins/triza-lecture/review_audio.py`。传入成片路径、`--start` 和 `--duration` 可获得片段的中文转写、估计词时与低能量间隔。用 `--model-dir` 指向本机的 SenseVoice 模型目录。安装包只分发工具和技能，具体模型、来源和检查方法见 `skills/lecture-notes-directives/SKILL.md`。

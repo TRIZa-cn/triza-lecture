@@ -6,3 +6,5 @@
 *.pptx  binary
 *.docx  binary
 *.xlsx  binary
+*.cmd text eol=crlf
+*.sh text eol=lf

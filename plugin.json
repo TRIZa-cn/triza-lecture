@@ -1,0 +1,37 @@
+{
+  "name": "triza-lecture",
+  "version": "0.2.3",
+  "description": "TRIZ 课程讲稿与 PPT 方法论插件：七段结构、大片套路、罗振宇讲师训练营方法、演播版导演指令、讲稿同步",
+  "license": "MIT",
+  "skills": [
+    "lecture-film-review",
+    "lecture-humanizer",
+    "lecture-notes-directives",
+    "pptx-shape-diagrams",
+    "hyperframes",
+    "lecture-prosody"
+  ],
+  "commands": {
+    "sync-notes": "python plugins/triza-lecture/sync_notes.py --md <notes.md> --pptx <deck.pptx>",
+    "polyphone": "python plugins/triza-lecture/apply_polyphone.py",
+    "brand": "python plugins/triza-lecture/triza_brand.py",
+    "pace-narration": "python plugins/triza-lecture/pace_narration.py <source.wav> <destination.wav> --chars <spoken_chars>",
+    "review-audio": "python plugins/triza-lecture/review_audio.py <media> --start <seconds> --duration <seconds> [--model-dir <directory>]",
+    "classroom-narration": "python plugins/triza-lecture/classroom_narration.py <source.wav> <timing.json> <destination.wav>"
+  },
+  "install": {
+    "bash": "bash install.sh",
+    "cmd": "install.cmd",
+    "powershell": "powershell -ExecutionPolicy Bypass -File install.ps1"
+  },
+  "skillTarget": {
+    "default": "<cwd>/.dsh/skills",
+    "env": "TRIZA_SKILLS_DIR",
+    "platforms": {
+      "triza": "--triza | --dsh -> <cwd>/.dsh/skills",
+      "codex": "--codex -> <cwd>/.agents/skills",
+      "workbuddy": "--workbuddy -> <cwd>/.workbuddy/skills",
+      "antigravity": "--antigravity -> <cwd>/.antigravity/skills"
+    }
+  }
+}

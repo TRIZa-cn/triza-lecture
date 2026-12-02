@@ -234,6 +234,31 @@ foreach ($k in 1..$seq.Count) {
 动画数对不上、或者 `Shape.Name` 全是 `Group N` 而你分不清谁是谁时，
 给组起名字：`g.name = "A 页 超系统"`。
 
+## 第 7 步：页脚与分享卡片（别让课件"裸奔"）
+
+讲义会被拷走、投屏、上传、转发。**来源标识要跟着文件走**，写在课程介绍页里的不算。
+这份仓库给了一个现成的品牌层：`plugins/triza-lecture/triza_brand.py`。
+
+- **页脚**：每页一行 `TRIZa · 讲义 · 可复现的讲义产物 → https://triza.cn/app/import#src=lecture&deck=<内容哈希>&m=deck`。
+  8pt、距底 0.34in、高 0.26in，真实超链接；形状名固定，先删后写所以幂等。
+- **分享卡片**：`share_card()` 出 1200×630 PNG + 同源 SVG，带标题、副标题、产物标签与 URL。
+- **不画假二维码**：没装 `qrcode` 库就不生成；装了再补，绝不画一个扫不出来的码。
+
+```python
+import sys; sys.path.insert(0, "plugins/triza-lecture")
+import triza_brand as brand
+
+did = brand.deck_id_of("out/课件.pptx")          # 先算哈希，再盖章
+brand.stamp_deck("out/课件.pptx", origin="讲义")  # 页脚 + 回跳链接（幂等）
+brand.share_card("把功能图讲成一句话", "功能分析 60 分钟", did, "out/card")
+```
+
+两条纪律：
+
+1. **只加可见文本框**：不写 notes、不碰 `<p:timing>`、不动母版；用户删掉那个文本框就等于去掉标识。
+2. **盖章后要能验收**：`examples/verify_branding.py` 输出 `footer_and_card_ok` / `idempotent_ok`，
+   并用 PowerPoint COM 导出 `slide-*.png` 人眼过一遍——页脚压正文这种事，数值检查发现不了。
+
 ## 会踩的坑
 
 - **脚本要幂等，而且从干净副本起步。** 第一次运行前把原始 pptx 备份一份，
@@ -256,3 +281,7 @@ foreach ($k in 1..$seq.Count) {
 2. 锚点与算出来的毫秒（一个 json），出了问题能立刻看出是"锚点找错了"还是"语速假设崩了"。
 3. 一句诚实的说明：图形是否经过人眼确认。数值检查能证明没越界、动画链对，
    但证明不了"好不好看"。没看过就别写"已确认版式无误"。
+
+## 表格的局部放大与旁白同步
+
+从原图格线裁取指定的行列，保留两个表头。行列数指数据区，表头不计入。先展示全图与选区，再让放大的局部做入场动画；例子必须能在该区域逐格复算。课堂版用点击，演播版用旁白句子开始前累计的实际分段音长和静音。试播检查放大前、放大后两个画面；只看编辑视图不能证明效果触发。

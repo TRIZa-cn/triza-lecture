@@ -24,3 +24,11 @@
 !/skills/**
 !/plugins/
 !/plugins/**
+
+!/VERSION
+!/plugin.json
+!/install.cmd
+!/install.ps1
+!/install.sh
+__pycache__/
+*.pyc

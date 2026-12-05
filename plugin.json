@@ -1,9 +1,10 @@
 {
   "name": "triza-lecture",
-  "version": "0.2.4",
-  "description": "TRIZ 课程讲稿与 PPT 方法论插件：七段结构、大片套路、罗振宇讲师训练营方法、演播版导演指令、讲稿同步",
+  "version": "0.3.0",
+  "description": "用韦弗三层目标设计和验收授课内容，制作讲稿、原生图形、课件和演播。",
   "license": "MIT",
   "skills": [
+    "lecture-understanding",
     "lecture-film-review",
     "lecture-humanizer",
     "lecture-notes-directives",
@@ -30,8 +31,9 @@
     "platforms": {
       "triza": "--triza | --dsh -> <cwd>/.dsh/skills",
       "codex": "--codex -> <cwd>/.agents/skills",
-      "workbuddy": "--workbuddy -> <cwd>/.workbuddy/skills",
-      "antigravity": "--antigravity -> <cwd>/.antigravity/skills"
+      "workbuddy": "--workbuddy -> <project>/.codebuddy/skills",
+      "antigravity": "--antigravity -> <project>/.agents/skills",
+      "cursor": "--cursor -> <project>/.cursor/skills"
     }
   }
 }

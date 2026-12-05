@@ -1,12 +1,16 @@
 {
   "plugin": "triza-lecture",
   "skills": [
+    "lecture-understanding",
+    "lecture-film-review",
     "lecture-humanizer",
-    "canvas-design",
+    "lecture-notes-directives",
+    "pptx-shape-diagrams",
     "hyperframes",
+    "lecture-prosody",
+    "canvas-design",
     "ppt-master",
-    "triza-remotion-video",
-    "lecture-prosody"
+    "triza-remotion-video"
   ],
   "external": [
     {

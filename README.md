@@ -39,34 +39,9 @@ git push
 
 ## 版本与安装
 
-0.2.4 增加借自韦弗通信三层的课堂验收。审课时分别检查学员能否找到信息、能否解释关键区别、能否在新案例中独立完成任务。逐页讲稿可直接写入对应的问题、作答停顿和答案揭示。
+**0.3.0** 提供七项技能。以 `lecture-understanding` 开始，在动笔前为传输、语义、效果分别设目标，将目标落实在图示、讲稿与独立迁移题，并在修订时复测。0.2.4 的审课、讲稿同步、演播和视频技能继续可用。
 
-当前版本见 `VERSION`（`plugin.json` 同步记录）。这不是「方法骨架」，是**可安装的技能插件包**。
-
-三通道一键安装（任选其一，都不需要反复实验）：
-
-```bash
-# macOS / Linux / WSL / Git Bash
-bash install.sh
-# 或指定目标目录
-bash install.sh /path/to/agent/skills
-```
-
-```bat
-REM Windows cmd / 双击运行（不依赖 PowerShell）
-install.cmd
-REM 或指定目标目录
-install.cmd D:\path\to\agent\skills
-```
-
-```powershell
-# PowerShell（可选）
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
-
-默认装到 `当前目录/.dsh/skills`，也可用环境变量 `TRIZA_SKILLS_DIR` 指定。
-安装后可用五个技能，包括 `lecture-film-review`、`lecture-humanizer`、`lecture-notes-directives`、`pptx-shape-diagrams` 和 `hyperframes`。
-`plugins/triza-lecture/` 提供讲稿同步 `sync_notes.py`、配音节奏调整 `pace_narration.py` 和成片离线识音 `review_audio.py` 等脚本。
+领取 ZIP 后，在目标课程项目的会话中按 [五种宿主的安装与试用](INSTALL.md) 操作。项目级安装支持 Windows CMD、PowerShell 和 POSIX shell；教学目标与讲稿设计可直接读取 Markdown 使用。
 
 ## 一个提醒
 
@@ -78,9 +53,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 MIT，见 `LICENSE`。技能与插件骨架同样 MIT；`playablePPT/` 下的课件内容版权归作者。
 
-### Codex 项目与配音入口（0.2.2）
-
-在要做课的工作目录运行解压目录中的 `install.cmd --codex`（Linux、macOS 可运行 `sh /路径/install.sh --codex`）。五个技能进入当前项目的 .agents/skills，命令脚本、VERSION 和 plugin.json 进入 .agents/plugins/triza-lecture。默认 .dsh 和显式 skills 路径继续可用。Windows 的 CMD 版只使用系统命令。自动发现取决于宿主的技能目录刷新；当前聊天可直接读取相应的 SKILL.md 并运行安装后的脚本。
+### 配音工具
 
 安装技能不需要 Python。使用 Python 命令时准备 Python 3.9+、python-pptx、lxml 和 Pillow。演播先用 apply_polyphone.py 区分台词和演出指令，再将台词交给可用的语音引擎。插件不自带声音模型。
 

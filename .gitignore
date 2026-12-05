@@ -30,5 +30,8 @@
 !/install.cmd
 !/install.ps1
 !/install.sh
+!/INSTALL.md
+!/tools/
+!/tools/build_release.py
 __pycache__/
 *.pyc

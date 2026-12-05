@@ -1,6 +1,6 @@
 {
   "name": "triza-lecture",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "用韦弗三层目标设计和验收授课内容，制作讲稿、原生图形、课件和演播。",
   "license": "MIT",
   "skills": [

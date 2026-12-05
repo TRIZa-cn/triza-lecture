@@ -39,6 +39,8 @@ git push
 
 ## 版本与安装
 
+**0.3.1** 改进了面向初学者的讲法。碰到听众说“每个字都认识，连起来没听懂”，从他第一次跟丢的地方往前查。新版给出如何补一步推理、怎样把术语讲成能想象的动作，以及怎样用第一次看投影的反馈改稿。见 [讲稿润色](skills/lecture-humanizer/SKILL.md) 和 [听众理解](skills/lecture-understanding/SKILL.md)。
+
 **0.3.0** 提供七项技能。以 `lecture-understanding` 开始，在动笔前为传输、语义、效果分别设目标，将目标落实在图示、讲稿与独立迁移题，并在修订时复测。0.2.4 的审课、讲稿同步、演播和视频技能继续可用。
 
 领取 ZIP 后，在目标课程项目的会话中按 [五种宿主的安装与试用](INSTALL.md) 操作。项目级安装支持 Windows CMD、PowerShell 和 POSIX shell；教学目标与讲稿设计可直接读取 Markdown 使用。

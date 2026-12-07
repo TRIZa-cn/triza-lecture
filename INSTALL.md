@@ -1,35 +1,43 @@
-# 把 triza-lecture 装进当前项目
+# 安装与试用 triza-lecture 0.4.0
 
-把 ZIP 交给能读本地文件、能运行命令的项目会话，然后贴下面这段话。也可以先自己解压，再把解压路径告诉它。
+## 有本地项目的 Agent
 
-> 请把附件中的 triza-lecture 装到本次对话正在工作的项目。解压到项目技能目录以外，从解压包调用安装器，按你所在的宿主选下表的参数，并显式传入当前项目的绝对路径。安装后读取该目录旁 plugins/triza-lecture/VERSION 和技能目录下 lecture-understanding/SKILL.md，报出实读版本和入口。随后用“续借申请已收到，能否告诉读者已延期”演示传输、语义、效果三层目标，给一道不泄露答案的迁移题。若这次聊天尚未刷新自动发现，直接按已安装的技能文档完成这次示范。
+把通用 ZIP 解压到技能目录以外。从解压包运行一条命令，并传入 Agent 正在工作的项目路径。下例使用 Codex，把 `--codex` 换成表中的参数即可。
 
-| 宿主 | 参数 | 当前项目内的技能目录 |
+```bat
+"C:\下载\triza-lecture\install.cmd" --codex "D:\我的项目"
+```
+
+```sh
+sh "/path/to/triza-lecture/install.sh" --codex "/path/to/project"
+```
+
+Windows 第一条在 CMD 中执行，无需 PowerShell。使用 PowerShell 时在路径前加 `& `，或用原有的 `install.ps1`。macOS、Linux、WSL、Git Bash 可用第二条。
+
+| Agent | 参数 | 项目内技能目录 |
 | --- | --- | --- |
 | Codex | `--codex` | `.agents/skills` |
+| TRIZa | `--triza` 或 `--dsh` | `.dsh/skills` |
 | Cursor | `--cursor` | `.cursor/skills` |
 | WorkBuddy | `--workbuddy` | `.codebuddy/skills` |
 | Antigravity | `--antigravity` | `.agents/skills` |
-| TRIZa | `--triza` 或 `--dsh` | `.dsh/skills` |
+| 扫描 `.agents/skills` 的其他 Agent | `--agent-skills` | `.agents/skills` |
 
-Windows 示例（CMD 调用，不依赖 PowerShell）：
+项目路径省略时取当前目录。扫描别的位置时，可直接传技能目录的绝对路径作为唯一参数。无参数时沿用 `TRIZA_SKILLS_DIR` 或当前目录的 `.dsh/skills`。项目安装包含八项技能和旁边 `plugins/triza-lecture` 下的课程工具。重装会更新发行包内的同名文件，有自定义内容时先保留一份。安装器只写显式项目或技能目录，无需改宿主的 `node_modules`。
 
-```bat
-"C:\下载\triza-lecture\install.cmd" --cursor "D:\我的课程"
-```
+装完回到**同一个项目**，让 Agent 使用 `triza-plain-language`，并报告它实际读到的 `SKILL.md` 路径和版本。这个名字不同于旧版的全局 `lecture-humanizer`，可以直接确认调用到了新技能。若会话的技能列表还未刷新，重新打开项目会话，也可在当前会话直接指定安装器打印的入口文件。
 
-macOS、Linux、WSL 或 Git Bash：
+## 通过插件界面和平台导入
 
-```sh
-sh "/path/to/triza-lecture/install.sh" --codex "/path/to/course"
-```
+- **Codex 桌面插件。** 压缩包里的 `codex-marketplace/` 可以作为本地插件来源。CLI 中用 `codex plugin marketplace add "<解压目录>/codex-marketplace"` 添加。重启桌面，进入 Plugins，选择「TRIZa 本地插件」，安装「TRIZa 通俗讲解」。这个入口只包含独立的文稿技能。需要完整课程工具时用上面的项目安装。[OpenAI 本地插件来源](https://developers.openai.com/plugins/build/plugins)
+- **WorkBuddy 的本地技能导入。** 选择 `adapters/triza-plain-language-skill.zip` 导入单项技能。需要全部八项时使用项目安装。[WorkBuddy 技能文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+- **豆包开放平台。** 统一插件包入口使用 `adapters/doubao-triza-plain-language.zip`，内含插件清单、图标和自包含的文稿技能。如果平台明确要求 ZIP 根目录为 `SKILL.md` 的单项技能，则用 `adapters/triza-plain-language-skill.zip`。需要开发者账号、相应权限和平台审核，解压通用包本身不会安装进豆包。发行包提供上传产物，账号内的上传和审批由有权限的发布者完成。[豆包插件包结构](https://open.doubao.com/document/plugin-docs-center/getting-started/what-is-plugin) · [豆包技能接入](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)
+- **普通豆包聊天或只能读消息的其他 Agent。** 把 `USE-IN-CHAT.md` 的内容贴进当前聊天，再发原稿。能保存自定义助手指令时也可放进指令栏。使用一份自包含的文字说明，不需要 shell 或文件系统权限。
 
-第二个参数省略时使用执行命令的当前目录。在 PowerShell 中用 `& "C:\下载\triza-lecture\install.cmd" --codex "D:\我的课程"`。已有位置不同的旧宿主仍可用技能目录的绝对路径作唯一参数，例如 `install.cmd "D:\课程\.workbuddy\skills"`。默认无参数沿用 TRIZa 的 `.dsh/skills` 或 `TRIZA_SKILLS_DIR`。升级会更新目标中同名技能的发行文件；本地修改过同名技能时应先保留自己的改动。
+## 安装后试一句
 
-### 安装后试用
+> 用 triza-plain-language 改给第一次接触项目的同事看：「数据仅覆盖试点的 35 张工单，平均耗时预计下降约 10%。」给我一句能直接用的正文。
 
-安装器打印实际技能目录和入口。进入同一个项目，让会话定位七份技能的 `SKILL.md` 以及兄弟目录 `plugins/triza-lecture/plugin.json`，再按目标卡试做一题。技能列表刷新取决于宿主；重新打开同一项目的会话可再次检查自动发现。只能读附件的聊天可以先读 ZIP 内的目标卡，项目持久安装需要有本地文件访问和执行能力的会话。
+核对改稿还写着「试点」「35 张」「预计」「约 10%」。如果写成已经下降，或写成全公司都下降，就是把推测当成了结果。
 
-设计、评审和写 notes 可直接使用 Markdown。将 notes 回写本地 PPTX 需 Python 与 python-pptx。视频渲染、识音和语音合成各有运行环境，随包只提供相关技能与工具，不含模型。包内保留第三方技能的许可证。文件清单及散列见 `SHA256SUMS`。
-
-项目目录参考：[WorkBuddy 项目配置](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project) · [Antigravity Skills](https://antigravity.google/docs/skills/) · [Cursor Skills](https://cursor.com/docs/skills) · [Codex Skills](https://developers.openai.com/codex/skills)。
+项目技能目录参考：[Codex](https://developers.openai.com/codex/skills) · [Cursor](https://prod.cursor.com/changelog/2-4) · [WorkBuddy 项目配置](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project) · [Antigravity](https://antigravity.google/docs/skills/)。

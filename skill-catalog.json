@@ -1,6 +1,7 @@
 {
   "plugin": "triza-lecture",
   "skills": [
+    "triza-plain-language",
     "lecture-understanding",
     "lecture-film-review",
     "lecture-humanizer",

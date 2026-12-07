@@ -1,9 +1,10 @@
 {
   "name": "triza-lecture",
-  "version": "0.3.1",
-  "description": "用韦弗三层目标设计和验收授课内容，制作讲稿、原生图形、课件和演播。",
+  "version": "0.4.0",
+  "description": "让 AI 文稿好读、好懂、经得住问。面向各类文稿提供通俗解释、口语润色和理解检查，并保留课程与演播工具。",
   "license": "MIT",
   "skills": [
+    "triza-plain-language",
     "lecture-understanding",
     "lecture-film-review",
     "lecture-humanizer",
@@ -33,7 +34,14 @@
       "codex": "--codex -> <cwd>/.agents/skills",
       "workbuddy": "--workbuddy -> <project>/.codebuddy/skills",
       "antigravity": "--antigravity -> <project>/.agents/skills",
-      "cursor": "--cursor -> <project>/.cursor/skills"
+      "cursor": "--cursor -> <project>/.cursor/skills",
+      "generic": "--agent-skills -> <project>/.agents/skills"
     }
+  },
+  "portable": {
+    "entry": "skills/triza-plain-language/SKILL.md",
+    "chat": "USE-IN-CHAT.md",
+    "codexMarketplace": "codex-marketplace/.agents/plugins/marketplace.json",
+    "doubao": "adapters/doubao-triza-plain-language.zip"
   }
 }
